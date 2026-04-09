@@ -1,0 +1,326 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Romantic OKLCH Palette */
+    --garnet: 0.42 0.16 10;
+    --blush: 0.93 0.04 15;
+    --rose: 0.72 0.14 20;
+    --ivory: 0.98 0.01 60;
+    --deep-rose: 0.58 0.18 15;
+    --wine: 0.35 0.15 10;
+
+    /* Semantic Colors */
+    --background: 0.97 0.012 45;
+    --foreground: 0.15 0.02 280;
+    --card: 0.99 0.005 0;
+    --card-foreground: 0.15 0.02 280;
+    --popover: 0.99 0.005 0;
+    --popover-foreground: 0.15 0.02 280;
+    --muted: 0.88 0.02 60;
+    --muted-foreground: 0.45 0.08 280;
+    --accent: 0.72 0.14 20;
+    --accent-foreground: 0.98 0.01 60;
+    --border: 0.92 0.02 60;
+    --input: 0.98 0.01 60;
+    --ring: 0.72 0.14 20;
+    --primary: 0.42 0.16 10;
+    --primary-foreground: 0.98 0.01 60;
+    --secondary: 0.72 0.14 20;
+    --secondary-foreground: 0.98 0.01 60;
+    --destructive: 0.52 0.22 25;
+    --destructive-foreground: 0.98 0.01 60;
+    --chart-1: 0.42 0.16 10;
+    --chart-2: 0.72 0.14 20;
+    --chart-3: 0.93 0.04 15;
+    --chart-4: 0.58 0.18 15;
+    --chart-5: 0.88 0.02 60;
+    --sidebar: 0.98 0.01 60;
+    --sidebar-foreground: 0.15 0.02 280;
+    --sidebar-primary: 0.42 0.16 10;
+    --sidebar-primary-foreground: 0.98 0.01 60;
+    --sidebar-accent: 0.72 0.14 20;
+    --sidebar-accent-foreground: 0.98 0.01 60;
+    --sidebar-border: 0.92 0.02 60;
+    --sidebar-ring: 0.72 0.14 20;
+
+    /* Typography */
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Crimson Pro", Georgia, serif;
+    --font-mono: "Geist Mono", monospace;
+
+    /* Radius */
+    --radius: 12px;
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-feature-settings: "kern" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  /* Shimmer text effect */
+  .text-shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(var(--rose) / 1) 0%,
+      oklch(var(--garnet) / 1) 40%,
+      oklch(var(--deep-rose) / 1) 60%,
+      oklch(var(--rose) / 1) 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s ease-in-out infinite;
+  }
+
+  .shimmer-gradient {
+    background: linear-gradient(
+      90deg,
+      oklch(var(--rose) / 1) 0%,
+      oklch(var(--garnet) / 0.8) 50%,
+      oklch(var(--rose) / 1) 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .shimmer-animate {
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .float-gentle {
+    animation: float-gentle 6s ease-in-out infinite;
+  }
+
+  .pulse-soft {
+    animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .sway {
+    animation: sway 4s ease-in-out infinite;
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .text-gradient-rose {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--rose)) 0%,
+      oklch(var(--garnet)) 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Floating petal animations using CSS vars for per-element timing */
+  .animate-float-petal {
+    animation: float-petal-drift var(--duration, 8s) linear var(--delay, 0s)
+      infinite;
+  }
+
+  .animate-float-petal-left {
+    animation: float-petal-drift-left var(--duration, 8s) linear
+      var(--delay, 0s) infinite;
+  }
+
+  .animate-float-heart {
+    animation: float-heart-rise var(--duration, 10s) ease-in-out
+      var(--delay, 0s) infinite;
+  }
+
+  .animate-sparkle {
+    animation: sparkle-twinkle var(--duration, 2s) ease-in-out var(--delay, 0s)
+      infinite;
+  }
+
+  .animate-pulse-heart {
+    animation: pulse-heart 1.8s ease-in-out infinite;
+  }
+
+  .animate-sway {
+    animation: sway 4s ease-in-out infinite;
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 1px 4px 0 oklch(var(--garnet) / 0.08);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 12px 40px oklch(var(--garnet) / 0.18), 0 0 0 2px
+      oklch(var(--rose) / 0.4);
+  }
+}
+
+/* === Keyframe definitions === */
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 200% center;
+  }
+  50% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes float-petal-drift {
+  0% {
+    transform: translateY(0) rotate(0deg) translateX(0px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-105vh) rotate(360deg) translateX(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes float-petal-drift-left {
+  0% {
+    transform: translateY(0) rotate(0deg) translateX(0px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-105vh) rotate(-360deg) translateX(-40px);
+    opacity: 0;
+  }
+}
+
+@keyframes float-heart-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-120vh) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes pulse-heart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  25% {
+    transform: rotate(2deg) translateX(10px);
+  }
+  75% {
+    transform: rotate(-2deg) translateX(-10px);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
